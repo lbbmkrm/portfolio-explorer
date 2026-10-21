@@ -54,14 +54,14 @@ Fokus utama proyek ini adalah menggabungkan presentasi profesional, desain antar
 
 ### Palet Warna
 
-| Elemen | Warna | Penggunaan |
-|---|---|---|
-| Background | `#101318` | Latar belakang utama |
-| Surface | `#191E25` | Panel, kartu, dan container |
-| Accent | `#B7F36B` | Tombol utama, indikator, dan highlight |
-| Text Primary | `#F4F6F8` | Judul dan teks utama |
-| Text Muted | `#A6ADB8` | Deskripsi dan metadata |
-| Border | `#303640` | Garis pembatas dan panel |
+| Elemen       | Warna     | Penggunaan                             |
+| ------------ | --------- | -------------------------------------- |
+| Background   | `#101318` | Latar belakang utama                   |
+| Surface      | `#191E25` | Panel, kartu, dan container            |
+| Accent       | `#B7F36B` | Tombol utama, indikator, dan highlight |
+| Text Primary | `#F4F6F8` | Judul dan teks utama                   |
+| Text Muted   | `#A6ADB8` | Deskripsi dan metadata                 |
+| Border       | `#303640` | Garis pembatas dan panel               |
 
 ### Tipografi
 
@@ -161,15 +161,15 @@ Tautan yang belum tersedia tidak akan ditampilkan sebagai tautan aktif.
 
 ## Teknologi
 
-| Teknologi | Peran |
-|---|---|
-| React | Membangun antarmuka berbasis komponen |
-| TypeScript | Menambahkan tipe data dan pemeriksaan statis |
-| Tailwind CSS | Mengatur styling dan responsive layout |
-| Vite | Development server dan proses build |
+| Teknologi    | Peran                                                  |
+| ------------ | ------------------------------------------------------ |
+| React        | Membangun antarmuka berbasis komponen                  |
+| TypeScript   | Menambahkan tipe data dan pemeriksaan statis           |
+| Tailwind CSS | Mengatur styling dan responsive layout                 |
+| Vite         | Development server dan proses build                    |
 | React Router | Navigasi halaman jika halaman detail proyek diperlukan |
-| Git | Version control |
-| GitHub | Repository dan kolaborasi kode |
+| Git          | Version control                                        |
+| GitHub       | Repository dan kolaborasi kode                         |
 
 Tidak ada backend atau database yang diperlukan untuk versi awal.
 
@@ -190,13 +190,13 @@ Seluruh konten portofolio disimpan dalam modul TypeScript. Fungsi simulasi API m
 
 ### Sumber Data
 
-| File | Tanggung Jawab |
-|---|---|
-| `src/data/profile.ts` | Informasi profil |
-| `src/data/projects.ts` | Daftar proyek |
-| `src/data/skills.ts` | Daftar keterampilan |
-| `src/data/experience.ts` | Informasi pengalaman |
-| `src/lib/portfolio-api.ts` | Logika simulasi API |
+| File                       | Tanggung Jawab       |
+| -------------------------- | -------------------- |
+| `src/data/profile.ts`      | Informasi profil     |
+| `src/data/projects.ts`     | Daftar proyek        |
+| `src/data/skills.ts`       | Daftar keterampilan  |
+| `src/data/experience.ts`   | Informasi pengalaman |
+| `src/lib/portfolio-api.ts` | Logika simulasi API  |
 
 ### Keuntungan Pendekatan
 
@@ -243,12 +243,12 @@ API Explorer meniru pengalaman dasar menggunakan REST API, tetapi seluruh proses
 
 ### Endpoint Simulasi
 
-| Method | Endpoint | Fungsi |
-|---|---|---|
-| `GET` | `/api/v1/profile` | Mengambil informasi profil |
-| `GET` | `/api/v1/projects` | Mengambil daftar proyek |
-| `GET` | `/api/v1/skills` | Mengambil daftar keterampilan |
-| `GET` | `/api/v1/experience` | Mengambil informasi pengalaman |
+| Method | Endpoint             | Fungsi                         |
+| ------ | -------------------- | ------------------------------ |
+| `GET`  | `/api/v1/profile`    | Mengambil informasi profil     |
+| `GET`  | `/api/v1/projects`   | Mengambil daftar proyek        |
+| `GET`  | `/api/v1/skills`     | Mengambil daftar keterampilan  |
+| `GET`  | `/api/v1/experience` | Mengambil informasi pengalaman |
 
 ### Contoh Response
 
@@ -256,14 +256,14 @@ Endpoint: `GET /api/v1/profile`
 
 ```json
 {
-  "status": 200,
-  "message": "Profile retrieved successfully",
-  "data": {
-    "name": "Your Name",
-    "role": "Full-Stack Developer",
-    "location": "Indonesia",
-    "summary": "I build systems, not just interfaces."
-  }
+	"status": 200,
+	"message": "Profile retrieved successfully",
+	"data": {
+		"name": "Your Name",
+		"role": "Full-Stack Developer",
+		"location": "Indonesia",
+		"summary": "I build systems, not just interfaces."
+	}
 }
 ```
 
@@ -283,9 +283,9 @@ Jika pengunjung memilih endpoint yang tidak tersedia, aplikasi dapat menghasilka
 
 ```json
 {
-  "status": 404,
-  "message": "Endpoint not found",
-  "data": null
+	"status": 404,
+	"message": "Endpoint not found",
+	"data": null
 }
 ```
 
@@ -346,9 +346,9 @@ Tipe data awal yang direncanakan:
 
 ```ts
 export interface ApiResponse<T> {
-  status: number;
-  message: string;
-  data: T;
+	status: number;
+	message: string;
+	data: T;
 }
 ```
 
@@ -356,12 +356,12 @@ export interface ApiResponse<T> {
 
 ```ts
 export interface Project {
-  slug: string;
-  title: string;
-  description: string;
-  technologies: string[];
-  repositoryUrl?: string;
-  liveUrl?: string;
+	slug: string;
+	title: string;
+	description: string;
+	technologies: string[];
+	repositoryUrl?: string;
+	liveUrl?: string;
 }
 ```
 
@@ -369,12 +369,8 @@ export interface Project {
 
 ```ts
 export interface Skill {
-  name: string;
-  category:
-    | "frontend"
-    | "backend"
-    | "database"
-    | "tools";
+	name: string;
+	category: "frontend" | "backend" | "database" | "tools";
 }
 ```
 
@@ -382,13 +378,13 @@ export interface Skill {
 
 ```ts
 export interface Profile {
-  name: string;
-  role: string;
-  location?: string;
-  summary: string;
-  email?: string;
-  githubUrl?: string;
-  linkedinUrl?: string;
+	name: string;
+	role: string;
+	location?: string;
+	summary: string;
+	email?: string;
+	githubUrl?: string;
+	linkedinUrl?: string;
 }
 ```
 
@@ -573,4 +569,3 @@ Fitur berikut dapat dipertimbangkan setelah versi awal selesai:
 - Pengujian otomatis untuk fungsi simulasi API dan komponen penting.
 
 Fitur backend, database, autentikasi, dan dashboard administrasi tidak termasuk dalam ruang lingkup versi awal.
-
