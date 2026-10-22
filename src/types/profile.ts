@@ -11,8 +11,8 @@ export interface Profile {
     location?: string;
     summary: string;
     email?: string;
-    github?: string;
-    linkedin?: string;
+    githubUrl?: string;
+    linkedinUrl?: string;
     cv?: string;
     avatar?: string;
 }

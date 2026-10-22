@@ -7,6 +7,7 @@ import { EndpointSidebar } from "./components/explorer/EndpointSidebar.tsx";
 import { endpoints } from "./data/endpoints.ts";
 import { EmptyState } from "./components/explorer/EmptyState.tsx";
 import { RequestPane } from "./components/explorer/RequestPane.tsx";
+import {StatusBar} from "./components/shell/StatusBar.tsx";
 
 export default function App() {
     const { activeId, tabs, open, close } = useTabs();
@@ -43,6 +44,8 @@ export default function App() {
                     )}
                 </main>
             </div>
+
+            <StatusBar />
         </div>
     );
 }
