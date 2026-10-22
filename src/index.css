@@ -1,45 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-	--color-bg: #101318;
-	--color-surface: #191e25;
-	--color-accent: #b7f36b;
-	--color-text: #f4f6f8;
-	--color-muted: #a6adb8;
-	--color-border: #303640;
-	--color-danger: #f28b82;
+    --color-bg: #101318;
+    --color-surface: #191e25;
+    --color-accent: #b7f36b;
+    --color-text: #f4f6f8;
+    --color-muted: #a6adb8;
+    --color-border: #303640;
+    --color-danger: #f28b82;
 
-	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
-	html {
-		color-scheme: dark;
-		background: var(--color-bg);
-	}
+    html {
+        color-scheme: dark;
+        background: var(--color-bg);
+    }
 
-	body {
-		margin: 0;
-		background: var(--color-bg);
-		color: var(--color-text);
-		font-family: var(--font-sans);
-		-webkit-font-smoothing: antialiased;
-	}
+    body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
 
-	:focus-visible {
-		outline: 2px solid var(--color-accent);
-		outline-offset: 2px;
-	}
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
 
-	@media (prefers-reduced-motion: reduce) {
-		*,
-		::before,
-		::after {
-			animation-duration: 0.01ms !important;
-			animation-iteration-count: 1 !important;
-			transition-duration: 0.01ms !important;
-			scroll-behavior: auto !important;
-		}
-	}
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
 }

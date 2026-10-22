@@ -1,18 +1,18 @@
 export type SkillCategory = "frontend" | "backend" | "database" | "tools";
 
 export interface Skill {
-	name: string;
-	category: SkillCategory;
+    name: string;
+    category: SkillCategory;
 }
 
 export interface Profile {
-	name: string;
-	role: string;
-	location?: string;
-	summary: string;
-	email?: string;
-	github?: string;
-	linkedin?: string;
-	cv?: string;
-	avatar?: string;
+    name: string;
+    role: string;
+    location?: string;
+    summary: string;
+    email?: string;
+    github?: string;
+    linkedin?: string;
+    cv?: string;
+    avatar?: string;
 }

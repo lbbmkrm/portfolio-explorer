@@ -256,14 +256,14 @@ Endpoint: `GET /api/v1/profile`
 
 ```json
 {
-	"status": 200,
-	"message": "Profile retrieved successfully",
-	"data": {
-		"name": "Your Name",
-		"role": "Full-Stack Developer",
-		"location": "Indonesia",
-		"summary": "I build systems, not just interfaces."
-	}
+    "status": 200,
+    "message": "Profile retrieved successfully",
+    "data": {
+        "name": "Your Name",
+        "role": "Full-Stack Developer",
+        "location": "Indonesia",
+        "summary": "I build systems, not just interfaces."
+    }
 }
 ```
 
@@ -283,9 +283,9 @@ Jika pengunjung memilih endpoint yang tidak tersedia, aplikasi dapat menghasilka
 
 ```json
 {
-	"status": 404,
-	"message": "Endpoint not found",
-	"data": null
+    "status": 404,
+    "message": "Endpoint not found",
+    "data": null
 }
 ```
 
@@ -346,9 +346,9 @@ Tipe data awal yang direncanakan:
 
 ```ts
 export interface ApiResponse<T> {
-	status: number;
-	message: string;
-	data: T;
+    status: number;
+    message: string;
+    data: T;
 }
 ```
 
@@ -356,12 +356,12 @@ export interface ApiResponse<T> {
 
 ```ts
 export interface Project {
-	slug: string;
-	title: string;
-	description: string;
-	technologies: string[];
-	repositoryUrl?: string;
-	liveUrl?: string;
+    slug: string;
+    title: string;
+    description: string;
+    technologies: string[];
+    repositoryUrl?: string;
+    liveUrl?: string;
 }
 ```
 
@@ -369,8 +369,8 @@ export interface Project {
 
 ```ts
 export interface Skill {
-	name: string;
-	category: "frontend" | "backend" | "database" | "tools";
+    name: string;
+    category: "frontend" | "backend" | "database" | "tools";
 }
 ```
 
@@ -378,13 +378,13 @@ export interface Skill {
 
 ```ts
 export interface Profile {
-	name: string;
-	role: string;
-	location?: string;
-	summary: string;
-	email?: string;
-	githubUrl?: string;
-	linkedinUrl?: string;
+    name: string;
+    role: string;
+    location?: string;
+    summary: string;
+    email?: string;
+    githubUrl?: string;
+    linkedinUrl?: string;
 }
 ```
 
