@@ -45,9 +45,13 @@ function EndpointGroup({ title, items, activeId, onNavigate }: GroupProps) {
                                 </span>
                                 <span className="truncate">{endpoint.id}</span>
                                 {endpoint.badge && (
-                                    <span className="text-danger ml-auto text-xs">
-                                        {endpoint.badge}
-                                    </span>
+                                    <span
+                                        className={`ml-auto text-xs ${
+                                            endpoint.badge.startsWith('2') ? 'text-accent' : 'text-danger'
+                                        }`}
+                                    >
+    {endpoint.badge}
+  </span>
                                 )}
                             </a>
                         </li>

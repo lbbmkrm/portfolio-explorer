@@ -1,4 +1,4 @@
-import AppHeader from "./components/shell/AppHeader.tsx";
+import { AppHeader } from "./components/shell/AppHeader.tsx";
 import { profile } from "./data/profile.ts";
 import { useCallback, useEffect, useState } from "react";
 import { useTabs } from "./hooks/useTabs.ts";
@@ -7,12 +7,14 @@ import { EndpointSidebar } from "./components/explorer/EndpointSidebar.tsx";
 import { endpoints } from "./data/endpoints.ts";
 import { EmptyState } from "./components/explorer/EmptyState.tsx";
 import { RequestPane } from "./components/explorer/RequestPane.tsx";
-import {StatusBar} from "./components/shell/StatusBar.tsx";
+import { StatusBar } from "./components/shell/StatusBar.tsx";
+import { MobileDrawer } from "./components/shell/MobileDrawer.tsx";
 
 export default function App() {
     const { activeId, tabs, open, close } = useTabs();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const openDrawer = useCallback(() => setDrawerOpen(true), []);
+    const closeDrawer = useCallback(() => setDrawerOpen(false), []);
     console.log(tabs);
     useEffect(() => {
         document.title = activeId ? `${activeId} . ${profile.name}` : profile.name;
@@ -46,6 +48,14 @@ export default function App() {
             </div>
 
             <StatusBar />
+
+            <MobileDrawer open={drawerOpen} onClose={closeDrawer} title={profile.name}>
+                <EndpointSidebar
+                    endpoints={endpoints}
+                    activeId={activeId}
+                    onNavigate={closeDrawer}
+                />
+            </MobileDrawer>
         </div>
     );
 }

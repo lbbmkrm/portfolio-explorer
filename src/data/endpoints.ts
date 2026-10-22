@@ -4,13 +4,16 @@ export const endpoints: Endpoint[] = [
     {
         id: "/profile",
         group: "main",
+        badge: "200"
     },
     {
         id: "/skills",
         group: "main",
+        badge: "200"
     },
     {
         id: "/unknown",
         group: "error",
+        badge: "404"
     },
 ];
