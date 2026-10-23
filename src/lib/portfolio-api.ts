@@ -1,11 +1,13 @@
 import { profile } from "../data/profile";
 import { skills } from "../data/skills";
+import { projects } from "../data/projects";
 import type { ApiResponse } from "../types/api";
-import type { Profile, Skill } from "../types/portfolio";
+import type { Profile, Skill, Project } from "../types/portfolio";
 
 export type RouteResult =
     | { route: "/profile"; response: ApiResponse<Profile> }
     | { route: "/skills"; response: ApiResponse<Skill[]> }
+    | { route: "/projects"; response: ApiResponse<Project[]> }
     | { route: null; requestedId: string; response: ApiResponse<null> };
 
 function ok<T>(message: string, data: T): ApiResponse<T> {
@@ -13,6 +15,7 @@ function ok<T>(message: string, data: T): ApiResponse<T> {
 }
 
 export function request(id: string): RouteResult {
+    console.log("portfolio-api:request id", id);
     switch (id) {
         case "/profile":
             return {
@@ -23,6 +26,11 @@ export function request(id: string): RouteResult {
             return {
                 route: "/skills",
                 response: ok("Skills retrieved successfully", skills),
+            };
+        case "/projects":
+            return {
+                route: "/projects",
+                response: ok("Projects retrieved successfully", projects),
             };
         default:
             return {

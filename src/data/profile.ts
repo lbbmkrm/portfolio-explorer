@@ -8,7 +8,7 @@ export const profile: Profile = {
         "Full-Stack Developer berfokus pada backend. Membangun REST API dengan Laravel dan Express (MySQL, PostgreSQL via ORM atau SQL langsung), mencakup autentikasi JWT/session, RBAC, dan integration test. Magang sebagai web developer dan backend developer. Menempuh IDCamp (Dicoding) hingga tingkat expert.",
     email: "labibmakarim197@gmail.com",
     githubUrl: "https://github.com/lbbmkrm",
-    linkedinUrl: "https://www.linkedin.com/in/labibmakarim/johnoe",
+    linkedinUrl: "https://www.linkedin.com/in/labibmakarim",
     avatar: "johnoe.png",
     cv: "/cv.pdf",
 };

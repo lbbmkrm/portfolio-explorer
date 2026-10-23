@@ -47,11 +47,13 @@ function EndpointGroup({ title, items, activeId, onNavigate }: GroupProps) {
                                 {endpoint.badge && (
                                     <span
                                         className={`ml-auto text-xs ${
-                                            endpoint.badge.startsWith('2') ? 'text-accent' : 'text-danger'
+                                            endpoint.badge.startsWith("2")
+                                                ? "text-accent"
+                                                : "text-danger"
                                         }`}
                                     >
-    {endpoint.badge}
-  </span>
+                                        {endpoint.badge}
+                                    </span>
                                 )}
                             </a>
                         </li>
