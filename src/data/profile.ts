@@ -1,14 +1,16 @@
-import type { Profile } from "../types/profile.ts";
+import type { Profile } from "../types/portfolio.ts";
 
 export const profile: Profile = {
     name: "Labib Makarim",
-    role: "Full-Stack Developer",
-    location: "Medan, Indonesia",
+    role: "Software Engineer",
+    location: "Medan, Sumatra Utara, Indonesia",
     summary:
-        "Full-Stack Developer berfokus pada backend. Membangun REST API dengan Laravel dan Express (MySQL, PostgreSQL via ORM atau SQL langsung), mencakup autentikasi JWT/session, RBAC, dan integration test. Magang sebagai web developer dan backend developer. Menempuh IDCamp (Dicoding) hingga tingkat expert.",
+        "Computer Systems undergraduate with hands-on experience developing web applications and REST APIs using Laravel and PHP. Skilled in relational database design, JWT authentication, role-based access control, and integration testing. Developed and deployed a point-of-sale system for a local MSME as an undergraduate thesis, complemented by two web development internships.",
+    phone: "6285185127454",
     email: "labibmakarim197@gmail.com",
     githubUrl: "https://github.com/lbbmkrm",
-    linkedinUrl: "https://www.linkedin.com/in/labibmakarim",
-    avatar: "johnoe.png",
-    cv: "/cv.pdf",
+    linkedinUrl: "https://linkedin.com/in/labibmakarim",
+    websiteUrl: "https://lbbmkrm.me",
+    avatarUrl: "/labibmakarim.jpeg",
+    cvUrl: "/cv.pdf",
 };

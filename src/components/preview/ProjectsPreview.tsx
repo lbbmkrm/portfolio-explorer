@@ -43,12 +43,27 @@ export function ProjectsPreview({ projects, nextEndpoints }: ProjectsPreviewProp
                                     <h2 className="text-xl font-semibold tracking-tight">
                                         {project.name}
                                     </h2>
+                                    {(project.period || project.role) && (
+                                        <p className="text-muted font-mono text-xs">
+                                            {[project.period, project.role]
+                                                .filter(Boolean)
+                                                .join(" · ")}
+                                        </p>
+                                    )}
 
                                     <p className="text-muted leading-relaxed">
                                         {project.description}
                                     </p>
                                 </div>
                             </div>
+
+                            {project.highlights && project.highlights.length > 0 && (
+                                <ul className="text-muted list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                                    {project.highlights.map((highlight) => (
+                                        <li key={highlight}>{highlight}</li>
+                                    ))}
+                                </ul>
+                            )}
 
                             <div className="flex flex-col gap-3">
                                 <SectionLabel>Technologies</SectionLabel>

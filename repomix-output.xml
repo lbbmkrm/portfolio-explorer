@@ -1,0 +1,2586 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  favicon.svg
+src/
+  components/
+    explorer/
+      EmptyState.tsx
+      EndpointSidebar.tsx
+      JsonRenderer.tsx
+      PreviewRenderer.tsx
+      RequestBar.tsx
+      RequestPane.tsx
+      ResponseStatus.tsx
+      ResponseTabs.tsx
+    preview/
+      EndpointLinks.tsx
+      ExperiencePreview.tsx
+      NotFoundPreview.tsx
+      ProfilePreview.tsx
+      ProjectsPreview.tsx
+      SkillsPreview.tsx
+    shell/
+      AppHeader.tsx
+      EndpointTabs.tsx
+      MobileDrawer.tsx
+      StatusBar.tsx
+    ui/
+      Button.tsx
+      Chip.tsx
+      LinkRow.tsx
+      MethodTag.tsx
+      SectionLabel.tsx
+  data/
+    endpoints.ts
+    experience.ts
+    profile.ts
+    projects.ts
+    skills.ts
+  hooks/
+    useTabs.ts
+  lib/
+    cn.ts
+    format.ts
+    portfolio-api.ts
+    route.ts
+    tabs.ts
+  types/
+    api.ts
+    portfolio.ts
+    profile.ts
+  App.tsx
+  index.css
+  main.tsx
+.gitignore
+.prettierignore
+.prettierrc.json
+eslint.config.js
+index.html
+package.json
+README.md
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/components/explorer/JsonRenderer.tsx">
+import type { RouteResult } from "../../lib/portfolio-api";
+
+interface JsonRendererProps {
+    result: RouteResult;
+}
+
+export function JsonRenderer({ result }: JsonRendererProps) {
+    const json = JSON.stringify(result.response, null, 2);
+
+    return (
+        <pre className="border-border bg-surface overflow-x-auto rounded-lg border p-4 font-mono text-sm leading-relaxed">
+            <code>{json}</code>
+        </pre>
+    );
+}
+</file>
+
+<file path="src/components/preview/ExperiencePreview.tsx">
+import type { Experience } from "../../types/portfolio";
+import type { Endpoint } from "../../types/api";
+import { SectionLabel } from "../ui/SectionLabel";
+import { Chip } from "../ui/Chip";
+import { EndpointLinks } from "./EndpointLinks";
+
+interface ExperiencePreviewProps {
+    experiences: Experience[];
+    nextEndpoints: Endpoint[];
+}
+
+function formatDate(value: string): string {
+    const [year, month] = value.split("-");
+    const date = new Date(Number(year), Number(month) - 1);
+
+    return new Intl.DateTimeFormat("en", {
+        month: "short",
+        year: "numeric",
+    }).format(date);
+}
+
+const typeLabels: Record<Experience["type"], string> = {
+    work: "Work",
+    internship: "Internship",
+    project: "Project",
+    organization: "Organization",
+};
+
+export function ExperiencePreview({ experiences, nextEndpoints }: ExperiencePreviewProps) {
+    return (
+        <div className="mx-auto w-full max-w-3xl space-y-8">
+            <div className="space-y-2">
+                <SectionLabel>EXPERIENCE</SectionLabel>
+                <h2 className="text-2xl font-semibold tracking-tight">Experience</h2>
+                <p className="text-muted text-sm">A collection of experiences and projects.</p>
+            </div>
+
+            <div className="space-y-8">
+                {experiences.map((experience) => (
+                    <article key={experience.id} className="border-border relative border-l pl-5">
+                        <div className="border-border bg-surface absolute top-1.5 -left-[5px] size-2.5 rounded-full border" />
+
+                        <div className="space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-muted text-xs font-medium">
+                                    {formatDate(experience.startDate)}
+                                    {" — "}
+                                    {experience.endDate
+                                        ? formatDate(experience.endDate)
+                                        : "Present"}
+                                </span>
+
+                                <span className="border-border text-muted rounded-md border px-2 py-1 text-xs">
+                                    {typeLabels[experience.type]}
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3 className="font-semibold">{experience.role}</h3>
+                                <p className="text-muted text-sm">{experience.organization}</p>
+                            </div>
+
+                            <p className="text-muted text-sm leading-relaxed">
+                                {experience.description}
+                            </p>
+
+                            {experience.highlights && experience.highlights.length > 0 && (
+                                <ul className="text-muted list-disc space-y-1 pl-5 text-sm">
+                                    {experience.highlights.map((highlight) => (
+                                        <li key={highlight}>{highlight}</li>
+                                    ))}
+                                </ul>
+                            )}
+
+                            {experience.technologies && experience.technologies.length > 0 && (
+                                <div className="flex flex-wrap gap-2">
+                                    {experience.technologies.map((technology) => (
+                                        <Chip key={technology}>{technology}</Chip>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </article>
+                ))}
+            </div>
+
+            <EndpointLinks title="Endpoint berikutnya" endpoints={nextEndpoints} />
+        </div>
+    );
+}
+</file>
+
+<file path="src/data/experience.ts">
+import type { Experience } from "../types/portfolio";
+
+export const experiences: Experience[] = [
+    {
+        id: "portfolio-development",
+        role: "Frontend Developer",
+        organization: "Personal Portfolio",
+        type: "project",
+        startDate: "2026-01",
+        description:
+            "Developing a personal portfolio website with an API-client-inspired interface using React and TypeScript.",
+        highlights: [
+            "Built reusable React components with TypeScript.",
+            "Implemented simulated API endpoints for portfolio data.",
+        ],
+        technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    },
+];
+</file>
+
+<file path="src/lib/format.ts">
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+export function formatMonth(value: string): string {
+    const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(value);
+    if (!match) return value;
+    return `${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+}
+
+export function formatPeriod(start: string, end?: string): string {
+    return `${formatMonth(start)} – ${end ? formatMonth(end) : "Sekarang"}`;
+}
+</file>
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="src/components/explorer/EmptyState.tsx">
+import { DEFAULT_ROUTE, routeToHash } from "../../lib/route";
+
+export function EmptyState() {
+    return (
+        <div className="grid flex-1 place-items-center px-6">
+            <div className="flex max-w-sm flex-col items-center gap-4 text-center">
+                <h1 className="text-xl font-semibold">Belum ada request yang terbuka</h1>
+                <p className="text-muted">Pilih endpoint di sidebar, atau buka kembali profil.</p>
+                <a
+                    href={routeToHash(DEFAULT_ROUTE)}
+                    className="bg-accent text-bg inline-flex h-11 items-center rounded-lg px-6 font-mono text-sm font-semibold transition hover:brightness-110"
+                >
+                    GET {DEFAULT_ROUTE}
+                </a>
+            </div>
+        </div>
+    );
+}
+</file>
+
+<file path="src/components/explorer/RequestBar.tsx">
+import { Button } from "../ui/Button";
+import { MethodTag } from "../ui/MethodTag";
+
+interface RequestBarProps {
+    path: string;
+    sending: boolean;
+    onSend: () => void;
+}
+
+export function RequestBar({ path, sending, onSend }: RequestBarProps) {
+    return (
+        <form
+            onSubmit={(event) => {
+                event.preventDefault();
+                onSend();
+            }}
+            className="flex shrink-0 items-center gap-3 px-4 py-4 md:px-6"
+        >
+            <div className="border-border bg-surface flex h-11 items-center rounded-lg border px-3 md:px-4">
+                <MethodTag />
+            </div>
+            <input
+                readOnly
+                aria-label="URL endpoint"
+                value={path}
+                className="border-border bg-bg text-text h-11 min-w-0 flex-1 rounded-lg border px-3 font-mono text-sm md:px-4"
+            />
+            <Button type="submit" disabled={sending} className="min-w-24">
+                {sending ? "Sending…" : "Send"}
+            </Button>
+        </form>
+    );
+}
+</file>
+
+<file path="src/components/explorer/RequestPane.tsx">
+import { useEffect, useRef, useState } from "react";
+import { request } from "../../lib/portfolio-api";
+import { apiPath } from "../../lib/route";
+import { PreviewRenderer } from "./PreviewRenderer";
+import { RequestBar } from "./RequestBar";
+import { ResponseStatus } from "./ResponseStatus";
+import { ResponseTabs } from "./ResponseTabs";
+import { JsonRenderer } from "./JsonRenderer.tsx";
+
+const SIMULATED_DELAY_MS = 200;
+
+export function RequestPane({ id }: { id: string }) {
+    const [result, setResult] = useState(() => request(id));
+    const [sending, setSending] = useState(false);
+    const [activeTab, setActiveTab] = useState<"preview" | "json">("preview");
+    const timer = useRef<number | undefined>(undefined);
+
+    useEffect(() => () => window.clearTimeout(timer.current), []);
+
+    function send() {
+        const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (instant) {
+            setResult(request(id));
+            return;
+        }
+        setSending(true);
+        timer.current = window.setTimeout(() => {
+            setResult(request(id));
+            setSending(false);
+        }, SIMULATED_DELAY_MS);
+    }
+
+    return (
+        <section
+            id="request-panel"
+            role="tabpanel"
+            aria-label={`Response ${apiPath(id)}`}
+            className="flex min-h-0 flex-1 flex-col"
+        >
+            <RequestBar path={apiPath(id)} sending={sending} onSend={send} />
+            <div className="border-border flex shrink-0 items-center justify-between gap-3 border-b px-4 md:px-6">
+                <ResponseTabs active={activeTab} onChange={setActiveTab} />
+                <ResponseStatus response={result.response} sending={sending} />
+            </div>
+            <div
+                aria-busy={sending}
+                className="min-h-0 flex-1 overflow-y-auto px-4 py-6 md:px-6 md:py-12"
+            >
+                {activeTab === "preview" ? (
+                    <PreviewRenderer result={result} />
+                ) : (
+                    <JsonRenderer result={result} />
+                )}
+            </div>
+        </section>
+    );
+}
+</file>
+
+<file path="src/components/explorer/ResponseStatus.tsx">
+import { useEffect, useRef, useState } from "react";
+import { cn } from "../../lib/cn";
+import { statusText } from "../../lib/portfolio-api";
+import type { ApiResponse } from "../../types/api";
+import { Button } from "../ui/Button";
+
+interface ResponseStatusProps {
+    response: ApiResponse<unknown>;
+    sending: boolean;
+}
+
+type CopyState = "idle" | "ok" | "fail";
+
+export function ResponseStatus({ response, sending }: ResponseStatusProps) {
+    const [copy, setCopy] = useState<CopyState>("idle");
+    const timer = useRef<number | undefined>(undefined);
+
+    useEffect(() => () => window.clearTimeout(timer.current), []);
+
+    async function handleCopy() {
+        let next: CopyState = "ok";
+        try {
+            await navigator.clipboard.writeText(JSON.stringify(response, null, 2));
+        } catch {
+            next = "fail";
+        }
+        setCopy(next);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setCopy("idle"), 2000);
+    }
+
+    const success = response.status >= 200 && response.status < 300;
+
+    return (
+        <div className="flex items-center gap-3 md:gap-4">
+            <span
+                role="status"
+                className={cn(
+                    "font-mono text-xs",
+                    sending ? "text-muted" : success ? "text-accent" : "text-danger",
+                )}
+            >
+                {sending ? "Sending…" : `${response.status} ${statusText(response.status)}`.trim()}
+            </span>
+            <Button variant="outline" size="sm" onClick={handleCopy}>
+                {copy === "ok" ? "Copied" : copy === "fail" ? "Gagal menyalin" : "Copy JSON"}
+            </Button>
+            <span className="sr-only" aria-live="polite">
+                {copy === "ok" ? "Response disalin" : copy === "fail" ? "Gagal menyalin" : ""}
+            </span>
+        </div>
+    );
+}
+</file>
+
+<file path="src/components/explorer/ResponseTabs.tsx">
+type ResponseTab = "preview" | "json";
+
+interface ResponseTabsProps {
+    active: ResponseTab;
+    onChange: (tab: ResponseTab) => void;
+}
+
+export function ResponseTabs({ active, onChange }: ResponseTabsProps) {
+    const tabs: { id: ResponseTab; label: string }[] = [
+        { id: "preview", label: "Preview" },
+        { id: "json", label: "JSON" },
+    ];
+
+    return (
+        <div className="flex items-center gap-5" role="tablist" aria-label="Response view">
+            {tabs.map((tab) => (
+                <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active === tab.id}
+                    onClick={() => onChange(tab.id)}
+                    className={`border-b-2 py-3 text-sm transition-colors ${
+                        active === tab.id
+                            ? "border-text text-text font-medium"
+                            : "text-muted hover:text-text border-transparent"
+                    }`}
+                >
+                    {tab.label}
+                </button>
+            ))}
+        </div>
+    );
+}
+</file>
+
+<file path="src/components/preview/EndpointLinks.tsx">
+import { routeToHash } from "../../lib/route";
+import type { Endpoint } from "../../types/api";
+import { MethodTag } from "../ui/MethodTag";
+import { SectionLabel } from "../ui/SectionLabel";
+
+interface EndpointLinksProps {
+    title: string;
+    endpoints: readonly Endpoint[];
+}
+
+export function EndpointLinks({ title, endpoints }: EndpointLinksProps) {
+    if (endpoints.length === 0) return null;
+    return (
+        <section className="flex flex-col gap-3">
+            <SectionLabel>{title}</SectionLabel>
+            <ul className="flex flex-wrap gap-3">
+                {endpoints.map((endpoint) => (
+                    <li key={endpoint.id}>
+                        <a
+                            href={routeToHash(endpoint.id)}
+                            className="border-border bg-surface text-text hover:border-muted inline-flex min-h-11 items-center gap-3 rounded-lg border px-4 font-mono text-sm transition-colors"
+                        >
+                            <MethodTag />
+                            <span>{endpoint.id}</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+</file>
+
+<file path="src/components/preview/NotFoundPreview.tsx">
+import { apiPath } from "../../lib/route";
+import type { Endpoint } from "../../types/api";
+import { EndpointLinks } from "./EndpointLinks";
+
+interface NotFoundPreviewProps {
+    requestedId: string;
+    message: string;
+    available: readonly Endpoint[];
+}
+
+export function NotFoundPreview({ requestedId, message, available }: NotFoundPreviewProps) {
+    return (
+        <article className="flex max-w-3xl flex-col gap-8">
+            <div className="flex flex-col gap-3">
+                <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+                    <span className="text-danger">404</span> {message}
+                </h1>
+                <p className="text-muted text-lg leading-7">
+                    Tidak ada endpoint untuk{" "}
+                    <code className="text-text font-mono text-base break-all">
+                        GET {apiPath(requestedId)}
+                    </code>
+                    . Ini adalah simulasi, tidak ada server yang memprosesnya.
+                </p>
+            </div>
+            <EndpointLinks title="Endpoint yang tersedia" endpoints={available} />
+        </article>
+    );
+}
+</file>
+
+<file path="src/components/preview/ProfilePreview.tsx">
+import type { Endpoint } from "../../types/api";
+import type { Profile } from "../../types/portfolio";
+import { LinkRow } from "../ui/LinkRow";
+import { EndpointLinks } from "./EndpointLinks";
+
+interface ProfilePreviewProps {
+    profile: Profile;
+    nextEndpoints: readonly Endpoint[];
+}
+
+interface ContactLink {
+    label: string;
+    value: string;
+    href: string;
+    external: boolean;
+}
+
+function displayUrl(url: string): string {
+    return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+function buildLinks(profile: Profile): ContactLink[] {
+    const links: ContactLink[] = [];
+    if (profile.email) {
+        links.push({
+            label: "Email",
+            value: profile.email,
+            href: `mailto:${profile.email}`,
+            external: false,
+        });
+    }
+    if (profile.githubUrl) {
+        links.push({
+            label: "GitHub",
+            value: displayUrl(profile.githubUrl),
+            href: profile.githubUrl,
+            external: true,
+        });
+    }
+    if (profile.linkedinUrl) {
+        links.push({
+            label: "LinkedIn",
+            value: displayUrl(profile.linkedinUrl),
+            href: profile.linkedinUrl,
+            external: true,
+        });
+    }
+    if (profile.cvUrl) {
+        links.push({
+            label: "CV",
+            value: displayUrl(profile.cvUrl),
+            href: profile.cvUrl,
+            external: true,
+        });
+    }
+    return links;
+}
+
+export function ProfilePreview({ profile, nextEndpoints }: ProfilePreviewProps) {
+    const links = buildLinks(profile);
+
+    return (
+        <article className="flex max-w-3xl flex-col gap-8">
+            <header className="flex flex-wrap items-center gap-6">
+                {profile.avatarUrl && (
+                    <img
+                        src={profile.avatarUrl}
+                        alt=""
+                        width={96}
+                        height={96}
+                        className="border-border size-24 rounded-xl border object-cover"
+                    />
+                )}
+                <div className="flex flex-col gap-2">
+                    <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+                        {profile.name}
+                    </h1>
+                    <p className="text-accent font-mono text-sm">{profile.role}</p>
+                    {profile.location && (
+                        <p className="text-muted font-mono text-sm">{profile.location}</p>
+                    )}
+                </div>
+            </header>
+
+            <p className="text-muted text-lg leading-7">{profile.summary}</p>
+
+            {links.length > 0 && (
+                <ul className="flex flex-wrap gap-3">
+                    {links.map((link) => (
+                        <li key={link.label} className="max-sm:w-full">
+                            <LinkRow {...link} />
+                        </li>
+                    ))}
+                </ul>
+            )}
+
+            <EndpointLinks title="Endpoint berikutnya" endpoints={nextEndpoints} />
+        </article>
+    );
+}
+</file>
+
+<file path="src/components/preview/ProjectsPreview.tsx">
+import type { Endpoint } from "../../types/api";
+import type { Project } from "../../types/portfolio";
+import { Chip } from "../ui/Chip";
+import { SectionLabel } from "../ui/SectionLabel";
+import { EndpointLinks } from "./EndpointLinks";
+
+interface ProjectsPreviewProps {
+    projects: readonly Project[];
+    nextEndpoints: readonly Endpoint[];
+}
+
+export function ProjectsPreview({ projects, nextEndpoints }: ProjectsPreviewProps) {
+    return (
+        <article className="flex max-w-3xl flex-col gap-8">
+            <header className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                    <span className="text-muted font-mono text-sm">GET</span>
+                    <span className="text-muted text-sm">Portfolio Projects</span>
+                </div>
+
+                <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Projects</h1>
+
+                <p className="text-muted leading-relaxed">
+                    A selection of projects I have worked on.
+                </p>
+            </header>
+
+            {projects.length === 0 ? (
+                <p className="text-muted">No projects available yet.</p>
+            ) : (
+                <div className="flex flex-col gap-5">
+                    {projects.map((project, index) => (
+                        <section
+                            key={project.slug}
+                            className="border-border bg-surface hover:border-muted flex flex-col gap-5 rounded-xl border p-5 transition-colors md:p-6"
+                        >
+                            <div className="flex items-start gap-4">
+                                <span className="text-muted font-mono text-sm">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+
+                                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                    <h2 className="text-xl font-semibold tracking-tight">
+                                        {project.name}
+                                    </h2>
+
+                                    <p className="text-muted leading-relaxed">
+                                        {project.description}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col gap-3">
+                                <SectionLabel>Technologies</SectionLabel>
+
+                                <div className="flex flex-wrap gap-2">
+                                    {project.technologies.map((technology) => (
+                                        <Chip key={technology}>{technology}</Chip>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {(project.repositoryUrl || project.demoUrl) && (
+                                <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4">
+                                    {project.repositoryUrl && (
+                                        <a
+                                            href={project.repositoryUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="text-text hover:text-muted inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-colors"
+                                        >
+                                            Source Code
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                    )}
+
+                                    {project.demoUrl && (
+                                        <a
+                                            href={project.demoUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="text-text hover:text-muted inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-colors"
+                                        >
+                                            Live Demo
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                    )}
+                                </div>
+                            )}
+                        </section>
+                    ))}
+                </div>
+            )}
+
+            <EndpointLinks title="Endpoint berikutnya" endpoints={nextEndpoints} />
+        </article>
+    );
+}
+</file>
+
+<file path="src/components/shell/MobileDrawer.tsx">
+import { useEffect, useRef, type ReactNode } from "react";
+
+interface MobileDrawerProps {
+    open: boolean;
+    onClose: () => void;
+    title: string;
+    children: ReactNode;
+}
+
+export function MobileDrawer({ open, onClose, title, children }: MobileDrawerProps) {
+    const ref = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        const dialog = ref.current;
+        if (!dialog) return;
+        if (open && !dialog.open) dialog.showModal();
+        if (!open && dialog.open) dialog.close();
+    }, [open]);
+
+    useEffect(() => {
+        if (!open) return;
+        const query = window.matchMedia("(min-width: 768px)");
+        const handle = (event: MediaQueryListEvent) => {
+            if (event.matches) onClose();
+        };
+        query.addEventListener("change", handle);
+        return () => query.removeEventListener("change", handle);
+    }, [open, onClose]);
+
+    return (
+        <dialog
+            ref={ref}
+            onClose={onClose}
+            onClick={(event) => {
+                if (event.target === event.currentTarget) onClose();
+            }}
+            className="border-border bg-bg text-text m-0 h-full max-h-none w-72 max-w-[85vw] border-r p-0 backdrop:bg-black/60 md:hidden"
+        >
+            <div className="flex h-full flex-col">
+                <div className="border-border flex h-12 shrink-0 items-center justify-between border-b pl-4">
+                    <span className="truncate font-mono text-sm font-medium">{title}</span>
+                    <button
+                        type="button"
+                        aria-label="Tutup daftar endpoint"
+                        onClick={onClose}
+                        className="text-muted hover:text-text grid h-12 w-12 shrink-0 place-items-center transition-colors"
+                    >
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 3l6 6M9 3l-6 6" />
+                        </svg>
+                    </button>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+            </div>
+        </dialog>
+    );
+}
+</file>
+
+<file path="src/components/ui/Button.tsx">
+import type { ButtonHTMLAttributes } from "react";
+import { cn } from "../../lib/cn";
+
+type Variant = "primary" | "outline";
+type Size = "md" | "sm";
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    variant?: Variant;
+    size?: Size;
+}
+
+const variants: Record<Variant, string> = {
+    primary: "bg-accent font-semibold text-bg hover:brightness-110",
+    outline: "border border-border font-medium text-text hover:bg-surface",
+};
+
+const sizes: Record<Size, string> = {
+    md: "h-11 px-4 text-sm md:px-6",
+    sm: "h-11 px-4 text-xs md:h-8 md:px-3",
+};
+
+export function Button({
+    variant = "primary",
+    size = "md",
+    type = "button",
+    className,
+    ...props
+}: ButtonProps) {
+    return (
+        <button
+            type={type}
+            className={cn(
+                "inline-flex items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+                variants[variant],
+                sizes[size],
+                className,
+            )}
+            {...props}
+        />
+    );
+}
+</file>
+
+<file path="src/components/ui/Chip.tsx">
+import type { ReactNode } from "react";
+
+export function Chip({ children }: { children: ReactNode }) {
+    return (
+        <span className="border-border text-text inline-block rounded-lg border px-3 py-1 font-mono text-xs">
+            {children}
+        </span>
+    );
+}
+</file>
+
+<file path="src/components/ui/LinkRow.tsx">
+interface LinkRowProps {
+    label: string;
+    value: string;
+    href: string;
+    external?: boolean;
+}
+
+export function LinkRow({ label, value, href, external = false }: LinkRowProps) {
+    return (
+        <a
+            href={href}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="border-border text-text hover:bg-surface flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border px-4 text-sm font-medium transition-colors sm:w-auto sm:justify-start"
+        >
+            <span>{label}</span>
+            <span className="text-muted font-mono text-xs font-normal">{value}</span>
+        </a>
+    );
+}
+</file>
+
+<file path="src/components/ui/SectionLabel.tsx">
+import type { ReactNode } from "react";
+
+export function SectionLabel({ children }: { children: ReactNode }) {
+    return (
+        <h2 className="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+            {children}
+        </h2>
+    );
+}
+</file>
+
+<file path="src/data/projects.ts">
+import type { Project } from "../types/portfolio";
+
+export const projects: Project[] = [
+    {
+        slug: "singgah-ngopi",
+        name: "Singgah Ngopi POS & Landing Page",
+        description:
+            "A web-based point-of-sale application and business landing page for a local coffee shop. It supports product and category management, cashier transactions, transaction history, sales reports, and shop profile management.",
+        technologies: ["PHP", "Laravel", "Livewire", "Blade", "Tailwind CSS", "PostgreSQL"],
+        repositoryUrl: "https://github.com/lbbmkrm/singgah-ngopi-app",
+        demoUrl: "https://singgah-ngopi.lbbmkrm.me/",
+    },
+    {
+        slug: "hris",
+        name: "Human Resource Information System",
+        description:
+            "A web-based HRIS application for managing employee information and leave requests.",
+        technologies: ["React", "TypeScript", "Tailwind CSS", "Express.js", "Prisma", "PostgreSQL"],
+        repositoryUrl: "https://github.com/lbbmkrm/hr-information-system.git",
+        demoUrl: "https://hris.lbbmkrm.me/",
+    },
+];
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path=".prettierignore">
+node_modules/
+dist/
+coverage/
+.vite/
+*.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+</file>
+
+<file path="src/components/explorer/PreviewRenderer.tsx">
+import { endpoints } from "../../data/endpoints";
+import type { RouteResult } from "../../lib/portfolio-api";
+import { NotFoundPreview } from "../preview/NotFoundPreview";
+import { ProfilePreview } from "../preview/ProfilePreview";
+import { SkillsPreview } from "../preview/SkillsPreview";
+import { ProjectsPreview } from "../preview/ProjectsPreview.tsx";
+import { ExperiencePreview } from "../preview/ExperiencePreview.tsx";
+
+export function PreviewRenderer({ result }: { result: RouteResult }) {
+    const others = endpoints.filter((e) => e.group === "main" && e.id !== result.route);
+
+    switch (result.route) {
+        case "/profile":
+            return <ProfilePreview profile={result.response.data} nextEndpoints={others} />;
+        case "/skills":
+            return <SkillsPreview skills={result.response.data} nextEndpoints={others} />;
+
+        case "/projects":
+            return <ProjectsPreview projects={result.response.data} nextEndpoints={others} />;
+
+        case "/experience":
+            return <ExperiencePreview experiences={result.response.data} nextEndpoints={others} />;
+
+        case null:
+            return (
+                <NotFoundPreview
+                    requestedId={result.requestedId}
+                    message={result.response.message}
+                    available={others}
+                />
+            );
+        default: {
+            return result;
+        }
+    }
+}
+</file>
+
+<file path="src/components/preview/SkillsPreview.tsx">
+import type { Endpoint } from "../../types/api";
+import type { Skill, SkillCategory } from "../../types/portfolio";
+import { Chip } from "../ui/Chip";
+import { SectionLabel } from "../ui/SectionLabel";
+import { EndpointLinks } from "./EndpointLinks";
+
+interface SkillsPreviewProps {
+    skills: readonly Skill[];
+    nextEndpoints: readonly Endpoint[];
+}
+
+const categories: ReadonlyArray<{
+    id: SkillCategory;
+    label: string;
+}> = [
+    { id: "bahasa", label: "Languages" },
+    { id: "framework", label: "Frameworks" },
+    { id: "library", label: "Libraries" },
+    { id: "database", label: "Databases" },
+    { id: "konsep", label: "Concepts" },
+    { id: "tools", label: "Tools" },
+];
+
+export function SkillsPreview({ skills, nextEndpoints }: SkillsPreviewProps) {
+    const populatedCategories = categories
+        .map((category) => ({
+            ...category,
+            items: skills.filter((skill) => skill.category === category.id),
+        }))
+        .filter((category) => category.items.length > 0);
+
+    return (
+        <article className="flex max-w-3xl flex-col gap-8">
+            <header className="flex flex-col gap-3">
+                <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Skills</h1>
+
+                <p className="text-muted max-w-2xl leading-7">
+                    Technologies and tools I use to build, test, and maintain web applications.
+                </p>
+
+                <p className="text-muted font-mono text-xs">
+                    {skills.length} skills · {populatedCategories.length} categories
+                </p>
+            </header>
+
+            <div className="flex flex-col gap-7">
+                {populatedCategories.map(({ id, label, items }) => (
+                    <section key={id} className="flex flex-col gap-3">
+                        <SectionLabel>{label}</SectionLabel>
+
+                        <ul className="flex flex-wrap gap-2">
+                            {items.map((skill) => (
+                                <li key={`${skill.category}-${skill.name}`}>
+                                    <Chip>
+                                        {skill.note ? `${skill.name} (${skill.note})` : skill.name}
+                                    </Chip>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                ))}
+            </div>
+
+            {skills.length === 0 && <p className="text-muted text-sm">No skills available yet.</p>}
+
+            <EndpointLinks title="Endpoint berikutnya" endpoints={nextEndpoints} />
+        </article>
+    );
+}
+</file>
+
+<file path="src/components/shell/EndpointTabs.tsx">
+import { useEffect, useRef, type KeyboardEvent } from "react";
+import { cn } from "../../lib/cn.ts";
+import { MethodTag } from "../ui/MethodTag.tsx";
+
+interface EndpointTabsProps {
+    activeId: string | null;
+    tabs: readonly string[];
+    onSelect: (id: string) => void;
+    onClose: (id: string) => void;
+}
+
+export default function EndpointTabs({ activeId, tabs, onSelect, onClose }: EndpointTabsProps) {
+    const listRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        listRef.current
+            ?.querySelector("[role='tab'][aria-selected='true']")
+            ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }, [activeId]);
+
+    function handleKeyDown(event: KeyboardEvent) {
+        const target = event.target as HTMLElement;
+        if (target.getAttribute("role") !== "tab" || tabs.length === 0) return;
+
+        const index = activeId === null ? -1 : tabs.indexOf(activeId);
+        let next: number;
+        switch (event.key) {
+            case "ArrowRight":
+                next = (index + 1) % tabs.length;
+                break;
+            case "ArrowLeft":
+                next = (index - 1 + tabs.length) % tabs.length;
+                break;
+            case "Home":
+                next = 0;
+                break;
+            case "End":
+                next = tabs.length - 1;
+                break;
+            default:
+                return;
+        }
+
+        event.preventDefault();
+        onSelect(tabs[next]);
+        requestAnimationFrame(() => {
+            listRef.current
+                ?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+                ?.focus();
+        });
+    }
+
+    return (
+        <div
+            ref={listRef}
+            role="tablist"
+            aria-label="Request yang terbuka"
+            onKeyDown={handleKeyDown}
+            className="flex min-w-0 flex-1 scrollbar-none overflow-x-auto"
+        >
+            {tabs.map((id) => {
+                const active = id === activeId;
+                return (
+                    <div
+                        key={id}
+                        role="presentation"
+                        className={cn(
+                            "border-border flex shrink-0 items-stretch border-t-2 border-r",
+                            active ? "border-t-accent bg-surface" : "border-t-transparent",
+                        )}
+                    >
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            aria-controls={active ? "request-panel" : undefined}
+                            tabIndex={active ? 0 : -1}
+                            onClick={() => onSelect(id)}
+                            className={cn(
+                                "flex max-w-56 items-center gap-2 pr-1 pl-4 font-mono text-sm transition-colors",
+                                active ? "text-text" : "text-muted hover:text-text",
+                            )}
+                        >
+                            <MethodTag />
+                            <span className="truncate">{id}</span>
+                        </button>
+                        <button
+                            type="button"
+                            aria-label={`Tutup tab ${id}`}
+                            onClick={() => onClose(id)}
+                            className="text-muted hover:text-text grid w-9 place-items-center transition-colors"
+                        >
+                            <svg
+                                width="12"
+                                height="12"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M3 3l6 6M9 3l-6 6" />
+                            </svg>
+                        </button>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+</file>
+
+<file path="src/components/shell/StatusBar.tsx">
+export function StatusBar() {
+    return (
+        <footer className="border-border text-muted flex h-8 shrink-0 items-center justify-between border-t px-4 font-mono text-xs">
+            <span className="flex items-center gap-2">
+                <span aria-hidden="true" className="bg-accent size-2 rounded-full" />
+                local network
+            </span>
+            <span className="hidden sm:inline">portfolio-api v1</span>
+        </footer>
+    );
+}
+</file>
+
+<file path="src/components/ui/MethodTag.tsx">
+export function MethodTag() {
+    return <span className={"text-accent font-mono text-xs font-medium"}>GET</span>;
+}
+</file>
+
+<file path="src/data/skills.ts">
+import type { Skill } from "../types/portfolio";
+
+export const skills: Skill[] = [
+    // Bahasa
+    { name: "PHP", category: "bahasa" },
+    { name: "JavaScript", category: "bahasa" },
+    { name: "TypeScript", category: "bahasa" },
+    { name: "SQL", category: "bahasa" },
+
+    // Framework
+    { name: "Laravel", category: "framework" },
+    { name: "Express", category: "framework" },
+    { name: "React", category: "framework" },
+    { name: "Vue", category: "framework" },
+    { name: "Livewire", category: "framework" },
+
+    // Library
+    { name: "Prisma", category: "library" },
+    { name: "Alpine.js", category: "library" },
+    { name: "Tailwind CSS", category: "library" },
+    { name: "Bootstrap", category: "library" },
+
+    // Database
+    { name: "MySQL", category: "database" },
+    { name: "PostgreSQL", category: "database" },
+
+    // Konsep
+    { name: "REST API", category: "konsep" },
+    { name: "Autentikasi", category: "konsep", note: "JWT, session" },
+    { name: "Otorisasi", category: "konsep", note: "RBAC" },
+    { name: "Validasi dan error handling", category: "konsep" },
+    { name: "Pagination, filter, dan pencarian", category: "konsep" },
+    { name: "Dokumentasi API", category: "konsep", note: "Swagger/OpenAPI" },
+    { name: "Integration test", category: "konsep" },
+
+    // Tools
+    { name: "Git", category: "tools", note: "GitHub" },
+    { name: "PHPUnit/Pest", category: "tools" },
+    { name: "Jest/Vitest + Supertest", category: "tools" },
+    { name: "Postman", category: "tools" },
+    { name: "Vite", category: "tools" },
+];
+</file>
+
+<file path="src/hooks/useTabs.ts">
+import { useCallback, useEffect, useReducer, useRef } from "react";
+import { hashToRoute, isUrlInSync, routeToHash } from "../lib/route";
+import { createInitialState, tabsReducer } from "../lib/tabs";
+type NavMode = "push" | "replace";
+export function useTabs() {
+    const [state, dispatch] = useReducer(tabsReducer, window.location.hash, createInitialState);
+
+    const navMode = useRef<NavMode>("push");
+
+    useEffect(() => {
+        const onHashChange = () => {
+            dispatch({ type: "open", id: hashToRoute(window.location.hash) });
+        };
+        window.addEventListener("hashchange", onHashChange);
+        return () => window.removeEventListener("hashchange", onHashChange);
+    }, []);
+
+    useEffect(() => {
+        const { hash, pathname, search } = window.location;
+        const mode = navMode.current;
+        navMode.current = "push";
+        if (isUrlInSync(hash, state.activeId)) return;
+
+        const url =
+            pathname + search + (state.activeId === null ? "" : routeToHash(state.activeId));
+        if (mode === "replace") window.history.replaceState(null, "", url);
+        else window.history.pushState(null, "", url);
+    }, [state.activeId]);
+
+    const activeId = state.activeId;
+
+    const open = useCallback((id: string) => {
+        navMode.current = "push";
+        dispatch({ type: "open", id });
+    }, []);
+
+    const close = useCallback(
+        (id: string) => {
+            if (id === activeId) navMode.current = "replace";
+            dispatch({ type: "close", id });
+        },
+        [activeId],
+    );
+
+    return { activeId: state.activeId, tabs: state.tabs, open, close };
+}
+</file>
+
+<file path="src/lib/cn.ts">
+export function cn(...parts: Array<string | false | null | undefined>): string {
+    return parts.filter(Boolean).join(" ");
+}
+</file>
+
+<file path="src/lib/portfolio-api.ts">
+import { profile } from "../data/profile";
+import { skills } from "../data/skills";
+import { projects } from "../data/projects";
+import type { ApiResponse } from "../types/api";
+import type { Profile, Skill, Project, Experience } from "../types/portfolio";
+import { experiences } from "../data/experience";
+
+export type RouteResult =
+    | { route: "/profile"; response: ApiResponse<Profile> }
+    | { route: "/skills"; response: ApiResponse<Skill[]> }
+    | { route: "/projects"; response: ApiResponse<Project[]> }
+    | { route: "/experience"; response: ApiResponse<Experience[]> }
+    | { route: null; requestedId: string; response: ApiResponse<null> };
+
+function ok<T>(message: string, data: T): ApiResponse<T> {
+    return { status: 200, message, data };
+}
+
+export function request(id: string): RouteResult {
+    console.log("portfolio-api:request id", id);
+    switch (id) {
+        case "/profile":
+            return {
+                route: "/profile",
+                response: ok("Profile retrieved successfully", profile),
+            };
+        case "/skills":
+            return {
+                route: "/skills",
+                response: ok("Skills retrieved successfully", skills),
+            };
+        case "/projects":
+            return {
+                route: "/projects",
+                response: ok("Projects retrieved successfully", projects),
+            };
+        case "/experience":
+            return {
+                route: "/experience",
+                response: ok("Experience retrieved successfully", experiences),
+            };
+        default:
+            return {
+                route: null,
+                requestedId: id,
+                response: { status: 404, message: "Endpoint not found", data: null },
+            };
+    }
+}
+
+export function statusText(status: number): string {
+    switch (status) {
+        case 200:
+            return "OK";
+        case 404:
+            return "Not Found";
+        default:
+            return "";
+    }
+}
+</file>
+
+<file path="src/lib/route.ts">
+export const API_BASE = "/api/v1";
+export const DEFAULT_ROUTE = "/profile";
+const MAX_ROUTE_LENGTH = 64;
+
+export function apiPath(id: string): string {
+    return `${API_BASE}${id}`;
+}
+
+export function routeToHash(id: string): string {
+    return `#${id}`;
+}
+
+export function hashToRoute(hash: string): string {
+    let raw = hash.startsWith("#") ? hash.slice(1) : hash;
+    try {
+        raw = decodeURIComponent(raw);
+    } catch {
+        //
+    }
+    const path = "/" + raw.split("/").filter(Boolean).join("/");
+    if (path === "/") return DEFAULT_ROUTE;
+    return path.slice(0, MAX_ROUTE_LENGTH);
+}
+
+export function isUrlInSync(hash: string, activeId: string | null): boolean {
+    if (activeId === null) return hash === "" || hash === "#";
+    return hashToRoute(hash) === activeId;
+}
+</file>
+
+<file path="src/lib/tabs.ts">
+import { hashToRoute } from "./route";
+
+export interface TabsState {
+    tabs: string[];
+    activeId: string | null;
+}
+
+export type TabsAction = { type: "open"; id: string } | { type: "close"; id: string };
+
+export function createInitialState(hash: string): TabsState {
+    const id = hashToRoute(hash);
+    return { tabs: [id], activeId: id };
+}
+
+export function tabsReducer(state: TabsState, action: TabsAction): TabsState {
+    switch (action.type) {
+        case "open": {
+            if (state.tabs.includes(action.id)) {
+                if (state.activeId === action.id) return state;
+                return { ...state, activeId: action.id };
+            }
+            return { tabs: [...state.tabs, action.id], activeId: action.id };
+        }
+        case "close": {
+            const index = state.tabs.indexOf(action.id);
+            if (index === -1) return state;
+            const tabs = state.tabs.filter((id) => id !== action.id);
+            if (state.activeId !== action.id) return { ...state, tabs };
+            const next = state.tabs[index + 1] ?? state.tabs[index - 1] ?? null;
+            return { tabs, activeId: next };
+        }
+    }
+}
+</file>
+
+<file path="src/types/api.ts">
+export interface ApiResponse<T> {
+    status: number;
+    message: string;
+    data: T;
+}
+
+export type EndpointGroup = "main" | "error";
+
+export interface Endpoint {
+    id: string;
+    group: EndpointGroup;
+    badge?: string;
+}
+</file>
+
+<file path="src/types/portfolio.ts">
+export type SkillCategory = "bahasa" | "framework" | "library" | "database" | "konsep" | "tools";
+
+export interface Skill {
+    name: string;
+    category: SkillCategory;
+    note?: string;
+}
+export interface Profile {
+    name: string;
+    role: string;
+    location?: string;
+    summary: string;
+    email?: string;
+    githubUrl?: string;
+    linkedinUrl?: string;
+    cvUrl?: string;
+    avatarUrl?: string;
+}
+
+export interface Project {
+    slug: string;
+    name: string;
+    description: string;
+    technologies: string[];
+    repositoryUrl?: string;
+    demoUrl?: string;
+}
+
+export interface Experience {
+    id: string;
+    role: string;
+    organization: string;
+    type: "work" | "internship" | "project" | "organization";
+    startDate: string;
+    endDate?: string;
+    description: string;
+    highlights?: string[];
+    technologies?: string[];
+}
+</file>
+
+<file path=".prettierrc.json">
+{
+    "semi": true,
+    "singleQuote": false,
+    "tabWidth": 4,
+    "printWidth": 100,
+    "trailingComma": "all",
+    "bracketSameLine": false,
+    "arrowParens": "always",
+    "jsxSingleQuote": false,
+    "bracketSpacing": true,
+    "endOfLine": "lf",
+    "plugins": ["prettier-plugin-tailwindcss"]
+}
+</file>
+
+<file path="src/components/explorer/EndpointSidebar.tsx">
+import { cn } from "../../lib/cn";
+import { routeToHash } from "../../lib/route";
+import type { Endpoint } from "../../types/api";
+import { MethodTag } from "../ui/MethodTag";
+import { SectionLabel } from "../ui/SectionLabel";
+
+interface EndpointSidebarProps {
+    endpoints: readonly Endpoint[];
+    activeId: string | null;
+    onNavigate?: () => void;
+}
+
+interface GroupProps {
+    title: string;
+    items: readonly Endpoint[];
+    activeId: string | null;
+    onNavigate?: () => void;
+}
+
+function EndpointGroup({ title, items, activeId, onNavigate }: GroupProps) {
+    if (items.length === 0) return null;
+    return (
+        <div className="flex flex-col gap-2">
+            <div className="px-3">
+                <SectionLabel>{title}</SectionLabel>
+            </div>
+            <ul className="flex flex-col gap-1">
+                {items.map((endpoint) => {
+                    const active = endpoint.id === activeId;
+                    return (
+                        <li key={endpoint.id}>
+                            <a
+                                href={routeToHash(endpoint.id)}
+                                aria-current={active ? "page" : undefined}
+                                onClick={onNavigate}
+                                className={cn(
+                                    "flex h-11 items-center gap-2 rounded-lg px-3 font-mono text-sm transition-colors md:h-9",
+                                    active
+                                        ? "bg-surface text-text"
+                                        : "text-muted hover:bg-surface hover:text-text",
+                                )}
+                            >
+                                <span className="w-8 shrink-0">
+                                    <MethodTag />
+                                </span>
+                                <span className="truncate">{endpoint.id}</span>
+                                {endpoint.badge && (
+                                    <span
+                                        className={`ml-auto text-xs ${
+                                            endpoint.badge.startsWith("2")
+                                                ? "text-accent"
+                                                : "text-danger"
+                                        }`}
+                                    >
+                                        {endpoint.badge}
+                                    </span>
+                                )}
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+        </div>
+    );
+}
+
+export function EndpointSidebar({ endpoints, activeId, onNavigate }: EndpointSidebarProps) {
+    return (
+        <nav aria-label="Daftar endpoint" className="flex flex-col gap-6 overflow-y-auto px-3 py-4">
+            <EndpointGroup
+                title="portfolio-api · v1"
+                items={endpoints.filter((e) => e.group === "main")}
+                activeId={activeId}
+                onNavigate={onNavigate}
+            />
+            <EndpointGroup
+                title="Simulasi error"
+                items={endpoints.filter((e) => e.group === "error")}
+                activeId={activeId}
+                onNavigate={onNavigate}
+            />
+        </nav>
+    );
+}
+</file>
+
+<file path="src/components/shell/AppHeader.tsx">
+import type { ReactNode } from "react";
+import { MethodTag } from "../ui/MethodTag";
+
+interface AppHeaderProps {
+    siteName: string;
+    activeId: string | null;
+    drawerOpen: boolean;
+    onMenu: () => void;
+    children: ReactNode;
+}
+
+export function AppHeader({ siteName, activeId, drawerOpen, onMenu, children }: AppHeaderProps) {
+    return (
+        <header className="border-border flex h-12 shrink-0 border-b">
+            <div className="border-border hidden w-65 shrink-0 items-center gap-3 border-r px-4 md:flex">
+                <span aria-hidden="true" className="bg-accent size-3 rounded" />
+                <span className="truncate font-mono text-sm font-medium">{siteName}</span>
+            </div>
+            <div className="hidden min-w-0 flex-1 md:flex">{children}</div>
+
+            <button
+                type="button"
+                aria-label="Buka daftar endpoint"
+                aria-haspopup="dialog"
+                aria-expanded={drawerOpen}
+                onClick={onMenu}
+                className="text-text grid w-12 shrink-0 place-items-center md:hidden"
+            >
+                <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M3 6h14M3 10h14M3 14h14" />
+                </svg>
+            </button>
+            <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-sm md:hidden">
+                {activeId === null ? (
+                    <span className="text-muted">Tidak ada request</span>
+                ) : (
+                    <>
+                        <MethodTag />
+                        <span className="truncate">{activeId}</span>
+                    </>
+                )}
+            </div>
+            <span
+                aria-hidden="true"
+                className="bg-accent mr-4 size-3 shrink-0 self-center rounded md:hidden"
+            />
+        </header>
+    );
+}
+</file>
+
+<file path="src/types/profile.ts">
+export type SkillCategory = "frontend" | "backend" | "database" | "tools";
+
+export interface Skill {
+    name: string;
+    category: SkillCategory;
+}
+
+export interface Profile {
+    name: string;
+    role: string;
+    location?: string;
+    summary: string;
+    email?: string;
+    githubUrl?: string;
+    linkedinUrl?: string;
+    cv?: string;
+    avatar?: string;
+}
+</file>
+
+<file path="eslint.config.js">
+import js from "@eslint/js";
+import globals from "globals";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
+import tseslint from "typescript-eslint";
+import { defineConfig, globalIgnores } from "eslint/config";
+
+export default defineConfig([
+    globalIgnores(["dist"]),
+    {
+        files: ["**/*.{ts,tsx}"],
+        extends: [
+            js.configs.recommended,
+            tseslint.configs.recommended,
+            reactHooks.configs.flat.recommended,
+            reactRefresh.configs.vite,
+        ],
+        languageOptions: {
+            globals: globals.browser,
+        },
+    },
+]);
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Portfolio</title>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>
+</file>
+
+<file path="README.md">
+# Interactive API Explorer Portfolio
+
+Portofolio personal Full-Stack Developer dengan konsep **Interactive API Explorer**. Website ini menggabungkan portofolio profesional dengan antarmuka yang terinspirasi dari developer tools, sehingga pengunjung dapat mengenal profil, keterampilan, pengalaman, dan proyek melalui tampilan yang interaktif.
+
+Seluruh data disimpan secara statis di frontend menggunakan TypeScript. API Explorer menyimulasikan request dan response secara lokal tanpa backend, database, maupun API eksternal.
+
+## Daftar Isi
+
+- [Tentang Proyek](#tentang-proyek)
+- [Tujuan](#tujuan)
+- [Konsep Desain](#konsep-desain)
+- [Fitur Utama](#fitur-utama)
+- [Teknologi](#teknologi)
+- [Arsitektur Aplikasi](#arsitektur-aplikasi)
+- [Struktur Halaman](#struktur-halaman)
+- [Konsep API Explorer](#konsep-api-explorer)
+- [Struktur Direktori](#struktur-direktori)
+- [Model Data](#model-data)
+- [Prinsip UI/UX](#prinsip-uiux)
+- [Instalasi dan Menjalankan Proyek](#instalasi-dan-menjalankan-proyek)
+- [Tahapan Pengembangan](#tahapan-pengembangan)
+- [Kriteria Keberhasilan](#kriteria-keberhasilan)
+- [Rencana Pengembangan](#rencana-pengembangan)
+- [Lisensi](#lisensi)
+
+## Tentang Proyek
+
+Sebagian besar website portofolio developer menggunakan pola yang relatif serupa, seperti hero section, daftar proyek, informasi keterampilan, dan kontak.
+
+Proyek ini menghadirkan pendekatan berbeda dengan menjadikan **API Explorer sebagai elemen interaktif utama**. Pengunjung dapat memilih endpoint, menjalankan simulasi request, dan melihat response dalam format JSON.
+
+Walaupun menggunakan konsep visual developer tools, website tetap dirancang agar recruiter dan perusahaan teknologi dapat menemukan informasi penting dengan cepat tanpa harus berinteraksi dengan API Explorer.
+
+Fokus utama proyek ini adalah menggabungkan presentasi profesional, desain antarmuka yang terstruktur, dan simulasi API dalam sebuah website portofolio yang responsif.
+
+## Tujuan
+
+1. Menampilkan identitas dan positioning sebagai Full-Stack Developer.
+2. Menyajikan proyek dalam bentuk studi kasus yang menjelaskan masalah, solusi, teknologi, dan kontribusi.
+3. Menunjukkan pemahaman terhadap TypeScript, pengelolaan data, REST API, dan pengembangan antarmuka.
+4. Menciptakan pengalaman portofolio yang berbeda dari website developer pada umumnya.
+5. Memudahkan recruiter dan calon kolaborator menemukan informasi kontak.
+6. Membangun aplikasi frontend yang modular, mudah dipelihara, dan dapat di-deploy sebagai website statis.
+
+## Konsep Desain
+
+### Art Direction
+
+- **Tema:** Developer Tools / API Dashboard
+- **Karakter:** Profesional, teknis, minimalis, dan modern
+- **Layout:** Hybrid, menggabungkan landing page profesional dan API Explorer
+- **Animasi:** Halus, fungsional, dan tidak berlebihan
+- **Pendekatan:** Desktop-first dengan pengalaman mobile yang tetap optimal
+
+### Palet Warna
+
+| Elemen       | Warna     | Penggunaan                             |
+| ------------ | --------- | -------------------------------------- |
+| Background   | `#101318` | Latar belakang utama                   |
+| Surface      | `#191E25` | Panel, kartu, dan container            |
+| Accent       | `#B7F36B` | Tombol utama, indikator, dan highlight |
+| Text Primary | `#F4F6F8` | Judul dan teks utama                   |
+| Text Muted   | `#A6ADB8` | Deskripsi dan metadata                 |
+| Border       | `#303640` | Garis pembatas dan panel               |
+
+### Tipografi
+
+- **Sans-serif:** Geist Sans atau Inter untuk judul, deskripsi, dan navigasi.
+- **Monospace:** Geist Mono atau JetBrains Mono untuk endpoint, kode, dan response JSON.
+
+Pemilihan font final akan mengikuti ketersediaan font, kebutuhan performa, dan konsistensi visual.
+
+### Prinsip Visual
+
+- Latar gelap dengan kontras teks yang jelas.
+- Aksen hijau limau digunakan secara terukur untuk menonjolkan elemen penting.
+- Radius panel sekitar 8–12 px.
+- Spacing menggunakan kelipatan 4 px.
+- Transisi antarelemen berlangsung singkat dan tidak menghambat interaksi.
+- Tampilan tetap nyaman digunakan pada desktop, tablet, dan perangkat mobile.
+
+## Fitur Utama
+
+### 1. Hero Section
+
+Menampilkan identitas utama pemilik portofolio.
+
+Konten yang direncanakan:
+
+- Nama personal.
+- Profesi: Full-Stack Developer.
+- Deskripsi singkat mengenai fokus pengembangan.
+- Tombol untuk melihat proyek.
+- Tombol untuk menuju informasi kontak atau bagian About.
+
+Contoh positioning awal:
+
+> I build systems, not just interfaces.
+
+Kalimat ini merupakan konsep awal dan dapat disesuaikan dengan pengalaman serta spesialisasi aktual.
+
+### 2. Interactive API Explorer
+
+Komponen utama yang membedakan website ini dari portofolio konvensional.
+
+Fitur yang direncanakan:
+
+- Daftar endpoint yang dapat dipilih.
+- Informasi metode HTTP dan URL endpoint.
+- Tombol `Send Request` untuk menjalankan simulasi.
+- Panel response yang menampilkan status, pesan, dan body JSON.
+- Pewarnaan sintaks JSON agar mudah dibaca.
+- Penanganan endpoint yang tidak ditemukan.
+- Tombol untuk menyalin response jika diperlukan.
+
+### 3. Selected Projects
+
+Menampilkan dua sampai tiga proyek pilihan.
+
+Setiap proyek dapat memuat:
+
+- Nama dan deskripsi proyek.
+- Masalah yang ingin diselesaikan.
+- Solusi yang dibangun.
+- Teknologi yang digunakan.
+- Kontribusi pribadi.
+- Tantangan teknis dan keputusan desain.
+- Tautan repository dan demo jika tersedia.
+
+Proyek ditampilkan berdasarkan informasi aktual. Proyek latihan atau akademik tetap dapat digunakan sebagai studi kasus selama kontribusi dan hasilnya dijelaskan secara jujur.
+
+### 4. About
+
+Menjelaskan latar belakang, pendekatan dalam membangun software, minat teknis, dan tujuan profesional.
+
+### 5. Skills
+
+Keterampilan dikelompokkan berdasarkan kategori:
+
+- Frontend Development.
+- Backend Development.
+- Database.
+- Tools and Workflow.
+
+Daftar keterampilan harus mencerminkan teknologi yang benar-benar dikuasai atau pernah digunakan.
+
+### 6. Experience
+
+Menampilkan pengalaman kerja, magang, organisasi, atau pengalaman pengembangan proyek yang relevan. Bagian ini disesuaikan dengan pengalaman aktual pemilik portofolio.
+
+### 7. Contact
+
+Menyediakan akses ke informasi kontak dan platform profesional, seperti:
+
+- Email.
+- GitHub.
+- LinkedIn.
+- Curriculum Vitae jika tersedia.
+
+Tautan yang belum tersedia tidak akan ditampilkan sebagai tautan aktif.
+
+## Teknologi
+
+| Teknologi    | Peran                                                  |
+| ------------ | ------------------------------------------------------ |
+| React        | Membangun antarmuka berbasis komponen                  |
+| TypeScript   | Menambahkan tipe data dan pemeriksaan statis           |
+| Tailwind CSS | Mengatur styling dan responsive layout                 |
+| Vite         | Development server dan proses build                    |
+| React Router | Navigasi halaman jika halaman detail proyek diperlukan |
+| Git          | Version control                                        |
+| GitHub       | Repository dan kolaborasi kode                         |
+
+Tidak ada backend atau database yang diperlukan untuk versi awal.
+
+## Arsitektur Aplikasi
+
+Aplikasi menggunakan pendekatan **frontend-only dengan data statis**.
+
+Seluruh konten portofolio disimpan dalam modul TypeScript. Fungsi simulasi API membaca data tersebut dan menghasilkan objek response yang ditampilkan oleh komponen API Explorer.
+
+### Alur Data
+
+1. Data portofolio didefinisikan dalam file TypeScript.
+2. Pengunjung memilih endpoint pada API Explorer.
+3. Pengunjung menekan tombol `Send Request`.
+4. Fungsi simulasi API mencocokkan endpoint yang dipilih.
+5. Fungsi mengembalikan response berdasarkan data statis.
+6. Komponen response menampilkan status, pesan, dan data dalam format JSON.
+
+### Sumber Data
+
+| File                       | Tanggung Jawab       |
+| -------------------------- | -------------------- |
+| `src/data/profile.ts`      | Informasi profil     |
+| `src/data/projects.ts`     | Daftar proyek        |
+| `src/data/skills.ts`       | Daftar keterampilan  |
+| `src/data/experience.ts`   | Informasi pengalaman |
+| `src/lib/portfolio-api.ts` | Logika simulasi API  |
+
+### Keuntungan Pendekatan
+
+- Tidak memerlukan server backend.
+- Tidak memerlukan database.
+- Tidak membutuhkan biaya hosting backend.
+- Data mudah diperbarui melalui file TypeScript.
+- Aplikasi dapat di-deploy sebagai website statis.
+- Struktur kode lebih sederhana dan mudah dipelihara.
+
+### Batasan
+
+- Data tidak diperbarui secara otomatis dari server.
+- Tidak tersedia dashboard administrasi konten.
+- API Explorer hanya menyimulasikan request dan response.
+- Endpoint tidak tersedia sebagai API publik melalui HTTP.
+- Perubahan data memerlukan perubahan kode dan build atau deployment ulang.
+
+## Struktur Halaman
+
+### Homepage (`/`)
+
+Homepage menjadi halaman utama portofolio dengan urutan bagian berikut:
+
+1. **Header:** nama personal dan navigasi.
+2. **Hero:** identitas, positioning, dan tombol navigasi utama.
+3. **API Explorer:** simulasi request dan response.
+4. **Selected Projects:** proyek pilihan.
+5. **About:** latar belakang dan pendekatan pengembangan.
+6. **Skills:** keterampilan berdasarkan kategori.
+7. **Experience:** pengalaman relevan.
+8. **Contact:** informasi kontak.
+9. **Footer:** informasi penutup dan tautan tambahan.
+
+### Detail Proyek (`/projects/:slug`)
+
+Halaman detail proyek bersifat opsional. Jika diterapkan, halaman ini akan memuat penjelasan lebih mendalam mengenai masalah, solusi, arsitektur, teknologi, kontribusi, dan hasil proyek.
+
+React Router dapat digunakan jika kebutuhan navigasi memerlukan beberapa halaman.
+
+## Konsep API Explorer
+
+API Explorer meniru pengalaman dasar menggunakan REST API, tetapi seluruh proses berlangsung di dalam frontend.
+
+### Endpoint Simulasi
+
+| Method | Endpoint             | Fungsi                         |
+| ------ | -------------------- | ------------------------------ |
+| `GET`  | `/api/v1/profile`    | Mengambil informasi profil     |
+| `GET`  | `/api/v1/projects`   | Mengambil daftar proyek        |
+| `GET`  | `/api/v1/skills`     | Mengambil daftar keterampilan  |
+| `GET`  | `/api/v1/experience` | Mengambil informasi pengalaman |
+
+### Contoh Response
+
+Endpoint: `GET /api/v1/profile`
+
+```json
+{
+    "status": 200,
+    "message": "Profile retrieved successfully",
+    "data": {
+        "name": "Your Name",
+        "role": "Full-Stack Developer",
+        "location": "Indonesia",
+        "summary": "I build systems, not just interfaces."
+    }
+}
+```
+
+Data tersebut hanya contoh struktur. Nilainya harus diganti dengan informasi aktual pemilik portofolio.
+
+### Format Response
+
+Setiap response menggunakan struktur yang konsisten:
+
+- `status`: kode status simulasi.
+- `message`: keterangan hasil operasi.
+- `data`: informasi yang dikembalikan.
+
+### Penanganan Error
+
+Jika pengunjung memilih endpoint yang tidak tersedia, aplikasi dapat menghasilkan response simulasi seperti berikut:
+
+```json
+{
+    "status": 404,
+    "message": "Endpoint not found",
+    "data": null
+}
+```
+
+### Batasan Simulasi
+
+Endpoint di atas bukan alamat API sungguhan. Tidak ada request HTTP yang dikirimkan dan tidak ada server yang memproses permintaan. Semua respons dibuat melalui fungsi lokal yang membaca data statis.
+
+## Struktur Direktori
+
+Struktur awal proyek direncanakan sebagai berikut:
+
+```text
+src/
+├── app/
+│   └── App.tsx
+├── components/
+│   ├── layout/
+│   │   ├── Header.tsx
+│   │   └── Footer.tsx
+│   └── ui/
+│       ├── Button.tsx
+│       ├── Badge.tsx
+│       └── SectionHeading.tsx
+├── features/
+│   └── api-explorer/
+│       ├── ApiExplorer.tsx
+│       ├── EndpointList.tsx
+│       ├── RequestBar.tsx
+│       ├── ResponsePanel.tsx
+│       └── JsonViewer.tsx
+├── sections/
+│   ├── Hero.tsx
+│   ├── Projects.tsx
+│   ├── About.tsx
+│   ├── Skills.tsx
+│   ├── Experience.tsx
+│   └── Contact.tsx
+├── data/
+│   ├── profile.ts
+│   ├── projects.ts
+│   ├── skills.ts
+│   └── experience.ts
+├── lib/
+│   └── portfolio-api.ts
+├── types/
+│   └── portfolio.ts
+├── index.css
+└── main.tsx
+```
+
+Struktur ini merupakan rancangan awal. Direktori dapat disederhanakan atau dikembangkan sesuai kebutuhan implementasi.
+
+## Model Data
+
+Tipe data awal yang direncanakan:
+
+### ApiResponse
+
+```ts
+export interface ApiResponse<T> {
+    status: number;
+    message: string;
+    data: T;
+}
+```
+
+### Project
+
+```ts
+export interface Project {
+    slug: string;
+    title: string;
+    description: string;
+    technologies: string[];
+    repositoryUrl?: string;
+    liveUrl?: string;
+}
+```
+
+### Skill
+
+```ts
+export interface Skill {
+    name: string;
+    category: "frontend" | "backend" | "database" | "tools";
+}
+```
+
+### Profile
+
+```ts
+export interface Profile {
+    name: string;
+    role: string;
+    location?: string;
+    summary: string;
+    email?: string;
+    githubUrl?: string;
+    linkedinUrl?: string;
+}
+```
+
+Model data dapat dikembangkan sesuai kebutuhan konten. Properti opsional digunakan untuk informasi yang mungkin belum tersedia.
+
+## Prinsip UI/UX
+
+### Clarity First
+
+Recruiter harus dapat memahami identitas, fokus teknis, dan proyek utama tanpa harus menggunakan API Explorer.
+
+### Progressive Disclosure
+
+Informasi utama ditampilkan terlebih dahulu. Detail teknis yang lebih mendalam disediakan ketika pengunjung ingin mengeksplorasi lebih jauh.
+
+### Real Interaction
+
+Setiap tombol dan kontrol harus memiliki fungsi yang jelas. Tombol `Send Request`, pemilihan endpoint, dan fitur salin response harus bekerja sesuai tujuannya.
+
+### Responsive Design
+
+Layout harus beradaptasi dengan ukuran layar:
+
+- Desktop menggunakan panel API Explorer berdampingan.
+- Tablet menyesuaikan lebar panel dan navigasi.
+- Mobile menggunakan layout vertikal dengan endpoint yang dapat dipilih melalui daftar ringkas atau dropdown.
+
+### Accessibility
+
+- Mendukung navigasi menggunakan keyboard.
+- Menyediakan indikator fokus yang terlihat.
+- Menjaga kontras warna teks.
+- Menggunakan elemen HTML semantik.
+- Menghormati preferensi `prefers-reduced-motion`.
+- Tidak mengandalkan hover sebagai satu-satunya cara berinteraksi.
+
+### Performance
+
+- Menghindari dependensi yang tidak diperlukan.
+- Menggunakan aset visual yang efisien.
+- Membatasi animasi dekoratif.
+- Memisahkan data dari komponen UI.
+- Menjaga komponen tetap modular.
+
+### Honest Presentation
+
+Informasi pengalaman, keterampilan, kontribusi, dan hasil proyek harus disampaikan secara akurat. Placeholder dan tautan contoh harus diganti sebelum website dipublikasikan.
+
+## Instalasi dan Menjalankan Proyek
+
+### Prasyarat
+
+Pastikan perangkat telah memiliki:
+
+- Node.js versi LTS yang kompatibel dengan Vite.
+- npm atau package manager lain yang sesuai.
+- Git, jika ingin menggunakan version control.
+
+### 1. Clone Repository
+
+Jika proyek sudah tersedia di GitHub:
+
+```bash
+git clone <repository-url>
+cd <project-directory>
+```
+
+Ganti placeholder dengan URL repository dan nama direktori yang sebenarnya.
+
+Jika repository belum dibuat, lewati langkah ini dan buat proyek baru menggunakan Vite.
+
+### 2. Buat Proyek React
+
+```bash
+npm create vite@latest interactive-api-portfolio -- --template react-ts
+cd interactive-api-portfolio
+npm install
+```
+
+### 3. Konfigurasi Tailwind CSS
+
+Pasang dan konfigurasi Tailwind CSS sesuai versi yang dipilih. Untuk instalasi baru, gunakan panduan resmi Tailwind CSS yang sesuai dengan integrasi Vite dan versi paket yang digunakan.
+
+### 4. Jalankan Development Server
+
+```bash
+npm run dev
+```
+
+Buka alamat lokal yang ditampilkan di terminal untuk melihat website.
+
+### 5. Build untuk Produksi
+
+```bash
+npm run build
+```
+
+### 6. Preview Build
+
+```bash
+npm run preview
+```
+
+Perintah preview digunakan untuk memeriksa hasil build secara lokal sebelum deployment.
+
+## Tahapan Pengembangan
+
+### Tahap 1: Finalisasi Konten
+
+- Menentukan nama dan deskripsi profesional.
+- Memilih dua sampai tiga proyek utama.
+- Mengumpulkan teknologi dan kontribusi setiap proyek.
+- Menyiapkan informasi kontak.
+- Mengganti seluruh placeholder dengan informasi aktual.
+
+### Tahap 2: Fondasi Proyek
+
+- Membuat proyek React menggunakan TypeScript dan Vite.
+- Mengonfigurasi Tailwind CSS.
+- Menyiapkan struktur direktori.
+- Mendefinisikan model data.
+- Menyiapkan palet warna dan tipografi.
+
+### Tahap 3: Implementasi UI
+
+- Membuat header dan hero section.
+- Membangun API Explorer.
+- Membuat bagian proyek, about, skills, experience, dan contact.
+- Mengimplementasikan responsive layout.
+- Menambahkan interaksi dan animasi seperlunya.
+
+### Tahap 4: Integrasi Data Statis
+
+- Memisahkan konten ke dalam file TypeScript.
+- Membuat fungsi simulasi API.
+- Menangani response sukses dan error.
+- Memastikan endpoint menampilkan data yang sesuai.
+- Menjaga konsistensi tipe data.
+
+### Tahap 5: Pengujian
+
+- Menguji tampilan desktop dan mobile.
+- Memeriksa navigasi dan interaksi keyboard.
+- Memastikan tidak ada kesalahan TypeScript.
+- Memeriksa error pada browser console.
+- Menguji tautan repository, demo, dan kontak.
+- Memeriksa performa dan aksesibilitas.
+
+### Tahap 6: Deployment
+
+- Membuat build produksi.
+- Memilih platform hosting statis.
+- Mengonfigurasi metadata halaman.
+- Memastikan routing berfungsi jika menggunakan halaman detail.
+- Memeriksa website setelah dipublikasikan.
+
+## Kriteria Keberhasilan
+
+Proyek dianggap siap dipublikasikan apabila:
+
+- Identitas dan tujuan profesional terlihat jelas.
+- Proyek utama mudah ditemukan.
+- API Explorer menampilkan response sesuai endpoint.
+- Response error ditangani dengan benar.
+- Seluruh konten menggunakan data aktual.
+- Tampilan responsif pada perangkat desktop dan mobile.
+- Navigasi keyboard dan indikator fokus berfungsi.
+- Tidak terdapat error penting pada console.
+- Tautan kontak dan repository yang ditampilkan dapat digunakan.
+- Website dapat dibangun dan di-deploy sebagai aplikasi statis.
+
+## Rencana Pengembangan
+
+Fitur berikut dapat dipertimbangkan setelah versi awal selesai:
+
+- Filter proyek berdasarkan teknologi.
+- Tombol untuk menyalin response JSON.
+- Endpoint simulasi dengan parameter dan query.
+- Tampilan detail proyek dengan diagram arsitektur.
+- Syntax highlighting yang lebih lengkap.
+- Tema terang sebagai alternatif tema gelap.
+- Pengujian otomatis untuk fungsi simulasi API dan komponen penting.
+
+Fitur backend, database, autentikasi, dan dashboard administrasi tidak termasuk dalam ruang lingkup versi awal.
+</file>
+
+<file path="tsconfig.app.json">
+{
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+        "target": "es2023",
+        "lib": ["ES2023", "DOM"],
+        "module": "esnext",
+        "types": ["vite/client"],
+        "allowArbitraryExtensions": true,
+        "skipLibCheck": true,
+
+        /* Bundler mode */
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true,
+        "verbatimModuleSyntax": true,
+        "moduleDetection": "force",
+        "noEmit": true,
+        "jsx": "react-jsx",
+
+        /* Linting */
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "erasableSyntaxOnly": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": ["src"]
+}
+</file>
+
+<file path="tsconfig.json">
+{
+    "files": [],
+    "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+        "target": "es2023",
+        "lib": ["ES2023"],
+        "types": ["node"],
+        "skipLibCheck": true,
+
+        /* Bundler mode */
+        "module": "nodenext",
+        "allowImportingTsExtensions": true,
+        "verbatimModuleSyntax": true,
+        "moduleDetection": "force",
+        "noEmit": true,
+
+        /* Linting */
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "erasableSyntaxOnly": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="vite.config.ts">
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+
+// https://vite.dev/config/
+export default defineConfig({
+    plugins: [react(), tailwindcss()],
+});
+</file>
+
+<file path="src/data/endpoints.ts">
+import type { Endpoint } from "../types/api.ts";
+
+export const endpoints: Endpoint[] = [
+    {
+        id: "/profile",
+        group: "main",
+        badge: "200",
+    },
+    {
+        id: "/skills",
+        group: "main",
+        badge: "200",
+    },
+    {
+        id: "/projects",
+        group: "main",
+        badge: "200",
+    },
+    {
+        id: "/experience",
+        group: "main",
+        badge: "200",
+    },
+    {
+        id: "/unknown",
+        group: "error",
+        badge: "404",
+    },
+];
+</file>
+
+<file path="src/index.css">
+@import "tailwindcss";
+
+@theme {
+    --color-bg: #101318;
+    --color-surface: #191e25;
+    --color-accent: #b7f36b;
+    --color-text: #f4f6f8;
+    --color-muted: #a6adb8;
+    --color-border: #303640;
+    --color-danger: #f28b82;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        background: var(--color-bg);
+    }
+
+    body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+</file>
+
+<file path="src/main.tsx">
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource/inter";
+import "@fontsource/jetbrains-mono";
+import "./index.css";
+import App from "./App.tsx";
+
+createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+        <App />
+    </StrictMode>,
+);
+</file>
+
+<file path="package.json">
+{
+    "name": "portfolio",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "lint": "eslint .",
+        "preview": "vite preview",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "@fontsource/inter": "^5.3.0",
+        "@fontsource/jetbrains-mono": "^5.3.0",
+        "@tailwindcss/vite": "^4.3.3",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "tailwindcss": "^4.3.3"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^24.13.3",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.7",
+        "@vitejs/plugin-react": "^6.1.1",
+        "eslint": "^10.10.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.6",
+        "globals": "^17.12.0",
+        "prettier": "^3.9.10",
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "typescript": "~6.0.2",
+        "typescript-eslint": "^8.69.0",
+        "vite": "^8.3.0"
+    }
+}
+</file>
+
+<file path="src/data/profile.ts">
+import type { Profile } from "../types/profile.ts";
+
+export const profile: Profile = {
+    name: "Labib Makarim",
+    role: "Full-Stack Developer",
+    location: "Medan, Indonesia",
+    summary:
+        "Full-Stack Developer berfokus pada backend. Membangun REST API dengan Laravel dan Express (MySQL, PostgreSQL via ORM atau SQL langsung), mencakup autentikasi JWT/session, RBAC, dan integration test. Magang sebagai web developer dan backend developer. Menempuh IDCamp (Dicoding) hingga tingkat expert.",
+    email: "labibmakarim197@gmail.com",
+    githubUrl: "https://github.com/lbbmkrm",
+    linkedinUrl: "https://www.linkedin.com/in/labibmakarim",
+    avatar: "johnoe.png",
+    cv: "/cv.pdf",
+};
+</file>
+
+<file path="src/App.tsx">
+import { AppHeader } from "./components/shell/AppHeader.tsx";
+import { profile } from "./data/profile.ts";
+import { useCallback, useEffect, useState } from "react";
+import { useTabs } from "./hooks/useTabs.ts";
+import EndpointTabs from "./components/shell/EndpointTabs.tsx";
+import { EndpointSidebar } from "./components/explorer/EndpointSidebar.tsx";
+import { endpoints } from "./data/endpoints.ts";
+import { EmptyState } from "./components/explorer/EmptyState.tsx";
+import { RequestPane } from "./components/explorer/RequestPane.tsx";
+import { StatusBar } from "./components/shell/StatusBar.tsx";
+import { MobileDrawer } from "./components/shell/MobileDrawer.tsx";
+
+export default function App() {
+    const { activeId, tabs, open, close } = useTabs();
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const openDrawer = useCallback(() => setDrawerOpen(true), []);
+    const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+    console.log(tabs);
+    useEffect(() => {
+        document.title = activeId ? `${activeId} . ${profile.name}` : profile.name;
+    }, [activeId]);
+    return (
+        <div className={"flex h-dvh flex-col"}>
+            <AppHeader
+                siteName={profile.name}
+                activeId={activeId}
+                drawerOpen={drawerOpen}
+                onMenu={openDrawer}
+            >
+                <EndpointTabs
+                    activeId={activeId}
+                    tabs={tabs}
+                    onSelect={open}
+                    onClose={close}
+                ></EndpointTabs>
+            </AppHeader>
+            <div className={"flex min-h-0 flex-1"}>
+                <aside className={"border-border hidden w-65 shrink-0 flex-col border-r md:flex"}>
+                    <EndpointSidebar endpoints={endpoints} activeId={activeId} />
+                </aside>
+                <main className={"flex min-w-0 flex-1 flex-col"}>
+                    {activeId === null ? (
+                        <EmptyState></EmptyState>
+                    ) : (
+                        <RequestPane id={activeId} key={activeId} />
+                    )}
+                </main>
+            </div>
+
+            <StatusBar />
+
+            <MobileDrawer open={drawerOpen} onClose={closeDrawer} title={profile.name}>
+                <EndpointSidebar
+                    endpoints={endpoints}
+                    activeId={activeId}
+                    onNavigate={closeDrawer}
+                />
+            </MobileDrawer>
+        </div>
+    );
+}
+</file>
+
+</files>

@@ -17,6 +17,21 @@ export const endpoints: Endpoint[] = [
         badge: "200",
     },
     {
+        id: "/experience",
+        group: "main",
+        badge: "200",
+    },
+    {
+        id: "/education",
+        group: "main",
+        badge: "200",
+    },
+    {
+        id: "/certifications",
+        group: "main",
+        badge: "200",
+    },
+    {
         id: "/unknown",
         group: "error",
         badge: "404",

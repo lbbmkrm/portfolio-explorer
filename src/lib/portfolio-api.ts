@@ -2,12 +2,25 @@ import { profile } from "../data/profile";
 import { skills } from "../data/skills";
 import { projects } from "../data/projects";
 import type { ApiResponse } from "../types/api";
-import type { Profile, Skill, Project } from "../types/portfolio";
+import type {
+    Certification,
+    Education,
+    Experience,
+    Profile,
+    Project,
+    Skill,
+} from "../types/portfolio";
+import { experiences } from "../data/experience";
+import { education } from "../data/education";
+import { certifications } from "../data/certifications";
 
 export type RouteResult =
     | { route: "/profile"; response: ApiResponse<Profile> }
     | { route: "/skills"; response: ApiResponse<Skill[]> }
     | { route: "/projects"; response: ApiResponse<Project[]> }
+    | { route: "/experience"; response: ApiResponse<Experience[]> }
+    | { route: "/education"; response: ApiResponse<Education[]> }
+    | { route: "/certifications"; response: ApiResponse<Certification[]> }
     | { route: null; requestedId: string; response: ApiResponse<null> };
 
 function ok<T>(message: string, data: T): ApiResponse<T> {
@@ -31,6 +44,21 @@ export function request(id: string): RouteResult {
             return {
                 route: "/projects",
                 response: ok("Projects retrieved successfully", projects),
+            };
+        case "/experience":
+            return {
+                route: "/experience",
+                response: ok("Experience retrieved successfully", experiences),
+            };
+        case "/education":
+            return {
+                route: "/education",
+                response: ok("Education retrieved successfully", education),
+            };
+        case "/certifications":
+            return {
+                route: "/certifications",
+                response: ok("Certifications retrieved successfully", certifications),
             };
         default:
             return {

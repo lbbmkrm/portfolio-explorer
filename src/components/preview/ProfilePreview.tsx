@@ -21,6 +21,14 @@ function displayUrl(url: string): string {
 
 function buildLinks(profile: Profile): ContactLink[] {
     const links: ContactLink[] = [];
+    if (profile.phone) {
+        links.push({
+            label: "Phone",
+            value: `+${profile.phone}`,
+            href: `tel:+${profile.phone}`,
+            external: false,
+        });
+    }
     if (profile.email) {
         links.push({
             label: "Email",
@@ -42,6 +50,14 @@ function buildLinks(profile: Profile): ContactLink[] {
             label: "LinkedIn",
             value: displayUrl(profile.linkedinUrl),
             href: profile.linkedinUrl,
+            external: true,
+        });
+    }
+    if (profile.websiteUrl) {
+        links.push({
+            label: "Website",
+            value: displayUrl(profile.websiteUrl),
+            href: profile.websiteUrl,
             external: true,
         });
     }

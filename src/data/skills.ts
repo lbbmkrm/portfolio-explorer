@@ -21,7 +21,7 @@ export const skills: Skill[] = [
     { name: "Bootstrap", category: "library" },
 
     // Database
-    { name: "MySQL", category: "database" },
+    { name: "MySQL / MariaDB", category: "database" },
     { name: "PostgreSQL", category: "database" },
 
     // Konsep
@@ -39,4 +39,7 @@ export const skills: Skill[] = [
     { name: "Jest/Vitest + Supertest", category: "tools" },
     { name: "Postman", category: "tools" },
     { name: "Vite", category: "tools" },
+    { name: "GitHub Actions", category: "tools", note: "CI/CD" },
+    { name: "Linux VPS", category: "tools" },
+    { name: "PaaS", category: "tools" },
 ];
